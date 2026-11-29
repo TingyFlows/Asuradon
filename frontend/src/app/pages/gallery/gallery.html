@@ -53,12 +53,20 @@
 
         @if (screenshot.image) {
 
-          <img
-            [src]="screenshot.image"
-            [alt]="screenshot.title"
-            loading="lazy">
+  <button
+    type="button"
+    class="gallery-image-button"
+    (click)="openScreenshot(screenshot)"
+    [attr.aria-label]="'Enlarge ' + screenshot.title">
 
-        } @else {
+    <img
+      [src]="screenshot.image"
+      [alt]="screenshot.title"
+      loading="lazy">
+
+  </button>
+
+} @else {
 
           <div class="image-placeholder">
             <span>✦</span>
@@ -88,5 +96,42 @@
   <footer class="gallery-footer">
     ASURADON • Community Gallery • 18+
   </footer>
+
+
+<!-- Enlarged screenshot viewer -->
+<dialog
+  #imageDialog
+  class="gallery-dialog"
+  aria-label="Screenshot viewer"
+  (click)="onDialogClick($event)"
+  (close)="selectedScreenshot = null">
+
+  @if (selectedScreenshot) {
+
+    <div class="gallery-dialog-content">
+
+      <button
+        type="button"
+        class="gallery-dialog-close"
+        aria-label="Close image viewer"
+        (click)="closeScreenshot()">
+        ✕
+      </button>
+
+      <img
+        [src]="selectedScreenshot.image"
+        [alt]="selectedScreenshot.title">
+
+      <div class="gallery-dialog-details">
+        <h2>{{ selectedScreenshot.title }}</h2>
+        <p>{{ selectedScreenshot.category }}</p>
+      </div>
+
+    </div>
+
+  }
+
+</dialog>
+
 
 </section>

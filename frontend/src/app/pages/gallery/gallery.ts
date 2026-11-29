@@ -1,5 +1,6 @@
 
-import { Component } from '@angular/core';
+
+import { Component, ElementRef, ViewChild } from '@angular/core';
 
 @Component({
   selector: 'app-gallery',
@@ -69,4 +70,41 @@ export class Gallery {
         screenshot.category === this.selectedCategory
     );
   }
+
+  // Find the image viewer in the HTML
+  @ViewChild('imageDialog')
+  imageDialog!: ElementRef<HTMLDialogElement>;
+
+  // Currently selected screenshot
+  selectedScreenshot: {
+    title: string;
+    category: string;
+    image: string;
+  } | null = null;
+
+  // Open the selected screenshot
+  openScreenshot(screenshot: {
+    title: string;
+    category: string;
+    image: string;
+  }): void {
+    if (!screenshot.image) return;
+
+    this.selectedScreenshot = screenshot;
+    this.imageDialog.nativeElement.showModal();
+  }
+
+  // Close the image viewer
+  closeScreenshot(): void {
+    this.imageDialog.nativeElement.close();
+    this.selectedScreenshot = null;
+  }
+
+  // Close when clicking the dark background
+  onDialogClick(event: MouseEvent): void {
+    if (event.target === this.imageDialog.nativeElement) {
+      this.closeScreenshot();
+    }
+  }
+
 }
