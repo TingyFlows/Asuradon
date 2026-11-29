@@ -75,13 +75,35 @@
 
         }
 
-        <div class="gallery-card-info">
+        
+<div class="gallery-card-info">
 
-          <span>{{ screenshot.category }}</span>
+  <span>{{ screenshot.category }}</span>
 
-          <h2>{{ screenshot.title }}</h2>
+  <h2>{{ screenshot.title }}</h2>
 
-        </div>
+  @if (screenshot.characterName) {
+    <p class="gallery-special-info">
+      Character: {{ screenshot.characterName }}
+    </p>
+  }
+
+  @if (screenshot.settlementName) {
+    <p class="gallery-special-info">
+      Settlement: {{ screenshot.settlementName }}
+    </p>
+  }
+
+  <p class="gallery-description-text">
+    {{ screenshot.description }}
+  </p>
+
+  <small class="gallery-uploader">
+    Shared by {{ screenshot.uploader }}
+  </small>
+
+</div>
+
 
       </article>
 
@@ -122,10 +144,33 @@
         [src]="selectedScreenshot.image"
         [alt]="selectedScreenshot.title">
 
-      <div class="gallery-dialog-details">
-        <h2>{{ selectedScreenshot.title }}</h2>
-        <p>{{ selectedScreenshot.category }}</p>
-      </div>
+  
+<div class="gallery-dialog-details">
+
+  <h2>{{ selectedScreenshot.title }}</h2>
+
+  <p>{{ selectedScreenshot.category }}</p>
+
+  @if (selectedScreenshot.characterName) {
+    <p>
+      Character: {{ selectedScreenshot.characterName }}
+    </p>
+  }
+
+  @if (selectedScreenshot.settlementName) {
+    <p>
+      Settlement: {{ selectedScreenshot.settlementName }}
+    </p>
+  }
+
+  <p>{{ selectedScreenshot.description }}</p>
+
+  <small>
+    Shared by {{ selectedScreenshot.uploader }}
+  </small>
+
+</div>
+
 
     </div>
 

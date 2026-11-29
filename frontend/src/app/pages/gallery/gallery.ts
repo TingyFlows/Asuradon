@@ -1,6 +1,16 @@
 
-
 import { Component, ElementRef, ViewChild } from '@angular/core';
+
+// Describes the information in one Gallery post
+interface GalleryScreenshot {
+  title: string;
+  category: string;
+  image: string;
+  uploader: string;
+  description: string;
+  characterName?: string;
+  settlementName?: string;
+}
 
 @Component({
   selector: 'app-gallery',
@@ -21,73 +31,77 @@ export class Gallery {
 
   selectedCategory = 'All';
 
- 
-  screenshots = [
+  // Temporary Gallery records for testing
+  screenshots: GalleryScreenshot[] = [
     {
       title: 'Dark Wuxia Manor',
       category: 'Scenery',
-      image: 'images/asuradon-manor-home.webp'
+      image: 'images/asuradon-manor-home.webp',
+      uploader: 'ASURADON Demo',
+      description: 'A glimpse into the world of ASURADON.'
     },
     {
       title: 'Character Portraits',
       category: 'Characters',
-      image: 'images/gallery/character-01.png'
+      image: 'images/gallery/character-01.png',
+      uploader: 'ASURADON Demo',
+      characterName: 'Example Character',
+      description: 'A portrait from the world of ASURADON.'
     },
     {
       title: 'Player Settlements',
       category: 'Buildings',
-      image: 'images/gallery/building-01.png'
+      image: 'images/gallery/building-01.png',
+      uploader: 'ASURADON Demo',
+      settlementName: 'Example Settlement',
+      description: 'A player-built settlement in Conan Exiles.'
     },
     {
       title: 'World and Scenery',
       category: 'Scenery',
-      image: 'images/gallery/scenery-01.png'
+      image: 'images/gallery/scenery-01.png',
+      uploader: 'ASURADON Demo',
+      description: 'A view of the wilderness.'
     },
     {
       title: 'Roleplay Stories',
       category: 'Roleplay',
-      image: ''
+      image: '',
+      uploader: 'ASURADON Demo',
+      description: 'Memorable roleplay moments.'
     },
     {
       title: 'Community Events',
       category: 'Events',
-      image: ''
+      image: '',
+      uploader: 'ASURADON Demo',
+      description: 'Gatherings and adventures.'
     }
   ];
 
-
-  selectCategory(category: string) {
+  // Filter screenshots by category
+  selectCategory(category: string): void {
     this.selectedCategory = category;
   }
 
-  get filteredScreenshots() {
+  get filteredScreenshots(): GalleryScreenshot[] {
     if (this.selectedCategory === 'All') {
       return this.screenshots;
     }
 
     return this.screenshots.filter(
-      screenshot =>
-        screenshot.category === this.selectedCategory
+      screenshot => screenshot.category === this.selectedCategory
     );
   }
 
-  // Find the image viewer in the HTML
+  // Reference to the existing image viewer
   @ViewChild('imageDialog')
   imageDialog!: ElementRef<HTMLDialogElement>;
 
-  // Currently selected screenshot
-  selectedScreenshot: {
-    title: string;
-    category: string;
-    image: string;
-  } | null = null;
+  selectedScreenshot: GalleryScreenshot | null = null;
 
-  // Open the selected screenshot
-  openScreenshot(screenshot: {
-    title: string;
-    category: string;
-    image: string;
-  }): void {
+  // Open the image viewer
+  openScreenshot(screenshot: GalleryScreenshot): void {
     if (!screenshot.image) return;
 
     this.selectedScreenshot = screenshot;
@@ -100,11 +114,10 @@ export class Gallery {
     this.selectedScreenshot = null;
   }
 
-  // Close when clicking the dark background
+  // Close when clicking outside the image
   onDialogClick(event: MouseEvent): void {
     if (event.target === this.imageDialog.nativeElement) {
       this.closeScreenshot();
     }
   }
-
 }

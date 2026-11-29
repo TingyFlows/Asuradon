@@ -241,3 +241,41 @@
   margin: 0;
   color: #c5a27a;
 }
+
+
+
+
+/* LESSON 4 — GALLERY POST DETAILS */
+
+.gallery-special-info {
+  color: #e1c49b;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.gallery-description-text {
+  color: #c2b3b6;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+
+.gallery-uploader {
+  display: block;
+  color: #b89876;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+.gallery-dialog-details {
+  line-height: 1.7;
+}
+
+.gallery-dialog-details p {
+  margin: 8px 0;
+}
+
+.gallery-dialog-details small {
+  color: #b89876;
+}
