@@ -279,3 +279,58 @@
 .gallery-dialog-details small {
   color: #b89876;
 }
+
+
+
+/* LESSON 5 — MULTI-IMAGE ALBUMS */
+
+.gallery-album-count {
+  color: #d4ad7d;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.gallery-album-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 15px;
+  background: #211821;
+}
+
+.gallery-album-controls button {
+  padding: 10px 16px;
+  border: 1px solid #a47b55;
+  border-radius: 6px;
+  background: #472b32;
+  color: #f0dfc5;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.gallery-album-controls button:hover {
+  background: #803c38;
+}
+
+.gallery-album-controls button:focus-visible {
+  outline: 2px solid #e5c392;
+  outline-offset: 3px;
+}
+
+.gallery-album-controls span {
+  color: #dfbb84;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .gallery-album-controls {
+    gap: 10px;
+  }
+
+  .gallery-album-controls button {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+}

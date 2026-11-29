@@ -1,11 +1,14 @@
 
 import { Component, ElementRef, ViewChild } from '@angular/core';
 
-// Describes the information in one Gallery post
+// LESSON 5 — ASURADON GALLERY
+
+// Information stored for each Gallery post
 interface GalleryScreenshot {
   title: string;
   category: string;
   image: string;
+  images?: string[];
   uploader: string;
   description: string;
   characterName?: string;
@@ -20,6 +23,7 @@ interface GalleryScreenshot {
 })
 export class Gallery {
 
+  // Gallery categories
   categories = [
     'All',
     'Characters',
@@ -52,6 +56,10 @@ export class Gallery {
       title: 'Player Settlements',
       category: 'Buildings',
       image: 'images/gallery/building-01.png',
+      images: [
+        'images/gallery/building-01.png',
+        'images/gallery/asuradonbuilding01.png'
+      ],
       uploader: 'ASURADON Demo',
       settlementName: 'Example Settlement',
       description: 'A player-built settlement in Conan Exiles.'
@@ -94,27 +102,77 @@ export class Gallery {
     );
   }
 
-  // Reference to the existing image viewer
+  // Reference to the HTML image viewer
   @ViewChild('imageDialog')
   imageDialog!: ElementRef<HTMLDialogElement>;
 
+  // Currently selected Gallery post
   selectedScreenshot: GalleryScreenshot | null = null;
 
-  // Open the image viewer
+  // Current image position within the album
+  currentImageIndex = 0;
+
+  // Get every image in the selected album
+  get albumImages(): string[] {
+    if (!this.selectedScreenshot) {
+      return [];
+    }
+
+    const images = this.selectedScreenshot.images;
+
+    if (images && images.length > 0) {
+      return images;
+    }
+
+    return this.selectedScreenshot.image
+      ? [this.selectedScreenshot.image]
+      : [];
+  }
+
+  // Get the currently displayed image
+  get activeImage(): string {
+    return this.albumImages[this.currentImageIndex] ?? '';
+  }
+
+  // Move to the next image
+  nextImage(): void {
+    const total = this.albumImages.length;
+
+    if (total > 0) {
+      this.currentImageIndex =
+        (this.currentImageIndex + 1) % total;
+    }
+  }
+
+  // Move to the previous image
+  previousImage(): void {
+    const total = this.albumImages.length;
+
+    if (total > 0) {
+      this.currentImageIndex =
+        (this.currentImageIndex - 1 + total) % total;
+    }
+  }
+
+  // Open the enlarged screenshot viewer
   openScreenshot(screenshot: GalleryScreenshot): void {
-    if (!screenshot.image) return;
+    if (!screenshot.image) {
+      return;
+    }
 
     this.selectedScreenshot = screenshot;
+    this.currentImageIndex = 0;
+
     this.imageDialog.nativeElement.showModal();
   }
 
-  // Close the image viewer
+  // Close the screenshot viewer
   closeScreenshot(): void {
     this.imageDialog.nativeElement.close();
     this.selectedScreenshot = null;
   }
 
-  // Close when clicking outside the image
+  // Close when clicking the dark background
   onDialogClick(event: MouseEvent): void {
     if (event.target === this.imageDialog.nativeElement) {
       this.closeScreenshot();

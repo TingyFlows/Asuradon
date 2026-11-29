@@ -82,6 +82,13 @@
 
   <h2>{{ screenshot.title }}</h2>
 
+@if (screenshot.images && screenshot.images.length > 1) {
+  <p class="gallery-album-count">
+    📷 {{ screenshot.images.length }} Screenshots
+  </p>
+}
+
+
   @if (screenshot.characterName) {
     <p class="gallery-special-info">
       Character: {{ screenshot.characterName }}
@@ -140,9 +147,40 @@
         ✕
       </button>
 
-      <img
-        [src]="selectedScreenshot.image"
-        [alt]="selectedScreenshot.title">
+
+<img
+  [src]="activeImage"
+  [alt]="selectedScreenshot.title + ' - Screenshot ' +
+         (currentImageIndex + 1)">
+
+@if (albumImages.length > 1) {
+
+  <div class="gallery-album-controls">
+
+    <button
+      type="button"
+      (click)="previousImage()"
+      aria-label="Previous screenshot">
+      ❮ Previous
+    </button>
+
+    <span>
+      {{ currentImageIndex + 1 }}
+      /
+      {{ albumImages.length }}
+    </span>
+
+    <button
+      type="button"
+      (click)="nextImage()"
+      aria-label="Next screenshot">
+      Next ❯
+    </button>
+
+  </div>
+
+}
+
 
   
 <div class="gallery-dialog-details">
