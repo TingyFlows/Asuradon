@@ -59,7 +59,7 @@ export class Gallery {
     {
       title: 'World and Scenery',
       category: 'Scenery',
-      image: 'images/gallery/scenery-01.png',
+      image: 'images/gallery/scenery-01.jpg',
       uploader: 'ASURADON Demo',
       description: 'A view of the wilderness.'
     },
