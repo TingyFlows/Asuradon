@@ -1,5 +1,17 @@
 
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  ViewChild,
+  inject,
+  isDevMode
+} from '@angular/core';
+
+import {
+  GalleryApiService
+} from '../../services/gallery-api.service';
+
+
 
 // LESSON 5 — ASURADON GALLERY
 
@@ -15,13 +27,77 @@ interface GalleryScreenshot {
   settlementName?: string;
 }
 
+
+
 @Component({
   selector: 'app-gallery',
   imports: [],
   templateUrl: './gallery.html',
   styleUrl: './gallery.css'
 })
+
 export class Gallery {
+
+  
+  // Access Angular's HTTP service
+
+private galleryApi = inject(GalleryApiService);
+
+
+  // Display the current API connection status
+  apiMessage = 'Connecting to ASURADON API...';
+
+  // Run when the Gallery page loads
+  
+
+ngOnInit(): void {
+
+  // Use demo Gallery data on the published site
+  // until our public backend is ready
+  if (!isDevMode()) {
+    this.apiMessage =
+      'Demo Gallery — live submissions coming later.';
+    return;
+  }
+
+  // Request approved Gallery posts from Express
+  this.galleryApi.getApprovedPosts().subscribe({
+
+    next: (response) => {
+
+      // Convert database posts into Gallery card objects
+      const databasePosts: GalleryScreenshot[] =
+        response.gallery.map(post => ({
+          title: post.title,
+          category: post.category,
+          uploader: post.uploader,
+          description: post.description,
+          images: post.images,
+          image: post.images?.[0] ?? '',
+          characterName: post.characterName,
+          settlementName: post.settlementName
+        }));
+
+      // Keep our original screenshots
+      // and add the MongoDB posts
+      this.screenshots = [
+        ...this.screenshots,
+        ...databasePosts
+      ];
+
+      this.apiMessage =
+        `MongoDB connected: ${databasePosts.length} post(s) loaded`;
+    },
+
+    error: (error) => {
+      console.error('Gallery API error:', error);
+
+      this.apiMessage =
+        'Database Gallery unavailable. Showing demo screenshots.';
+    }
+
+  });
+}
 
   // Gallery categories
   categories = [
