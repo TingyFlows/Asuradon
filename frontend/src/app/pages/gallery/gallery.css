@@ -334,3 +334,56 @@
     font-size: 12px;
   }
 }
+
+
+/* LESSON 8D — NSFW SPOILER COVER */
+
+.gallery-image-button {
+  position: relative;
+}
+
+.spoiler-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  background: #211923;
+  color: #e5c392;
+
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+}
+
+
+/* LESSON 8E — GALLERY RULES */
+
+.gallery-rules {
+  max-width: 900px;
+  margin: 0 auto 30px;
+  padding: 20px;
+
+  background: #241c26;
+  border: 1px solid #795d46;
+  border-radius: 8px;
+
+  text-align: center;
+}
+
+.gallery-rules h3 {
+  color: #e5c392;
+  margin-bottom: 12px;
+}
+
+.gallery-rules p {
+  color: #c2b3b6;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}

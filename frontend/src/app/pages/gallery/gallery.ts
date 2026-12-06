@@ -19,6 +19,7 @@ import {
 interface GalleryScreenshot {
   title: string;
   category: string;
+  contentRating?: 'sfw' | 'nsfw';
   image: string;
   images?: string[];
   uploader: string;
@@ -99,27 +100,23 @@ ngOnInit(): void {
   });
 }
 
+
   // Gallery categories
   categories = [
     'All',
     'Characters',
-    'Scenery',
     'Buildings',
     'Roleplay',
-    'Events'
+    'Events',
+    'SFW Screenshots',
+    'NSFW Screenshots'
   ];
 
   selectedCategory = 'All';
 
   // Temporary Gallery records for testing
   screenshots: GalleryScreenshot[] = [
-    {
-      title: 'Dark Wuxia Manor',
-      category: 'Scenery',
-      image: 'images/asuradon-manor-home.webp',
-      uploader: 'ASURADON Demo',
-      description: 'A glimpse into the world of ASURADON.'
-    },
+
     {
       title: 'Character Portraits',
       category: 'Characters',
@@ -140,13 +137,16 @@ ngOnInit(): void {
       settlementName: 'Example Settlement',
       description: 'A player-built settlement in Conan Exiles.'
     },
+
     {
-      title: 'World and Scenery',
-      category: 'Scenery',
-      image: 'images/gallery/scenery-01.jpg',
+      title: 'NSFW Spoiler Test',
+      category: 'Roleplay',
+      contentRating: 'nsfw',
+      image: 'images/gallery/character-01.png',
       uploader: 'ASURADON Demo',
-      description: 'A view of the wilderness.'
+      description: 'Non-explicit image used to test our spoiler feature.'
     },
+
     {
       title: 'Roleplay Stories',
       category: 'Roleplay',
@@ -164,19 +164,40 @@ ngOnInit(): void {
   ];
 
   // Filter screenshots by category
+
   selectCategory(category: string): void {
     this.selectedCategory = category;
+    this.revealedSpoilers.clear();
   }
+
 
   get filteredScreenshots(): GalleryScreenshot[] {
-    if (this.selectedCategory === 'All') {
-      return this.screenshots;
+
+    // Show NSFW screenshots only
+    if (this.selectedCategory === 'NSFW Screenshots') {
+      return this.screenshots.filter(
+        screenshot => screenshot.contentRating === 'nsfw'
+      );
     }
 
+    // Show all non-explicit screenshots
+    if (
+      this.selectedCategory === 'All' ||
+      this.selectedCategory === 'SFW Screenshots'
+    ) {
+      return this.screenshots.filter(
+        screenshot => screenshot.contentRating !== 'nsfw'
+      );
+    }
+
+    // Normal categories display SFW screenshots only
     return this.screenshots.filter(
-      screenshot => screenshot.category === this.selectedCategory
+      screenshot =>
+        screenshot.category === this.selectedCategory &&
+        screenshot.contentRating !== 'nsfw'
     );
   }
+
 
   // Reference to the HTML image viewer
   @ViewChild('imageDialog')
@@ -229,6 +250,24 @@ ngOnInit(): void {
         (this.currentImageIndex - 1 + total) % total;
     }
   }
+
+  // Remember which spoilers were revealed
+  revealedSpoilers = new Set<GalleryScreenshot>();
+
+  // First click reveals, second click opens viewer
+  handleScreenshotClick(screenshot: GalleryScreenshot): void {
+
+    if (
+      screenshot.contentRating === 'nsfw' &&
+      !this.revealedSpoilers.has(screenshot)
+    ) {
+      this.revealedSpoilers.add(screenshot);
+      return;
+    }
+
+    this.openScreenshot(screenshot);
+  }
+
 
   // Open the enlarged screenshot viewer
   openScreenshot(screenshot: GalleryScreenshot): void {

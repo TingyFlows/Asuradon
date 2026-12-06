@@ -15,8 +15,9 @@
     </p>
 
     <p class="gallery-description">
-      Explore the characters, scenery, buildings
-      and adventures shared by our community.
+Explore character portraits, roleplay moments,
+and SFW or NSFW screenshots from our community.
+
     </p>
 
   </header>
@@ -48,6 +49,38 @@
 
   </nav>
 
+<!-- LESSON 8E — GALLERY SCREENSHOT RULES -->
+
+@if (selectedCategory === 'SFW Screenshots') {
+
+  <div class="gallery-rules">
+    <h3>SFW Screenshot Rules</h3>
+
+    <p>
+      Please share in-game Conan Exiles screenshots
+      featuring your character, roleplay moments,
+      or interactions with other players.
+      Keep all screenshots SFW.
+    </p>
+  </div>
+
+}
+
+@if (selectedCategory === 'NSFW Screenshots') {
+
+  <div class="gallery-rules">
+    <h3>NSFW Screenshot Rules — 18+</h3>
+
+    <p>
+      Share in-game Conan Exiles screenshots featuring
+      adult characters and mature roleplay scenes.
+      All content must involve consenting adults
+      and follow ASURADON community rules.
+    </p>
+  </div>
+
+}
+
   <!-- Screenshot cards -->
   <div class="gallery-grid">
 
@@ -63,8 +96,17 @@
   <button
     type="button"
     class="gallery-image-button"
-    (click)="openScreenshot(screenshot)"
+(click)="handleScreenshotClick(screenshot)"
     [attr.aria-label]="'Enlarge ' + screenshot.title">
+
+@if (
+  screenshot.contentRating === 'nsfw' &&
+  !revealedSpoilers.has(screenshot)
+) {
+  <div class="spoiler-cover">
+    <span>⚠ SPOILER — Click to Reveal</span>
+  </div>
+}
 
     <img
       [src]="screenshot.image"
